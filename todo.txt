@@ -1,0 +1,3 @@
+- Add mention package on CRAN in the paper
+- Remove Claude from GitHub
+- Try to add Layla to Linkedin publication
