@@ -4,8 +4,8 @@ data {
   int<lower=1> n;                   // Sample size
   int<lower=1> d;                   // Number of covariates (including the intercept)
   matrix[n, d] X;                   // Covariate matrix
-  vector[2] P_observed[n];          // Observed potential outcomes of (Y, S)
-  int<lower=0,upper=1> Z[n];        // Treatment: 1 = Treatment, 0 = Control
+  array[n] vector[2] P_observed;     // Observed potential outcomes of (Y, S)
+  array[n] int<lower=0,upper=1> Z;   // Treatment: 1 = Treatment, 0 = Control
 
   // Prior parameters
   vector[d] mu_beta;                // Prior mean for coefficients
@@ -21,7 +21,7 @@ parameters {
   vector<lower=0>[4] sigma;         // Standard deviations
 
   // Latent variables
-  vector[2] P_unobserved[n];        // Unobserved potential outcomes of (Y, S)
+  array[n] vector[2] P_unobserved;   // Unobserved potential outcomes of (Y, S)
 }
 
 transformed parameters {
@@ -70,7 +70,7 @@ generated quantities {
   cov_matrix[4] Sigma = quad_form_diag(R, sigma);
   
   // Full matrix of potential outcomes
-  vector[4] P[n]; 
+  array[n] vector[4] P;
 
   for (i in 1:n) {
     if (Z[i] == 1) {
